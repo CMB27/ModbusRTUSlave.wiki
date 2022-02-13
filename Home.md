@@ -1,1 +1,1 @@
-Welcome to the ModbusRTUSlave wiki!
+This is an Arduino library that allows an Arduino to communication with Modbus RTU master devices. This library will work with any Stream object such as HardwareSerial or SoftwareSerial. A driver enable pin can be set up, enabling a RS-485 transceiver to be used. This library requires a few more steps than are typical to set up, but this allows for a large degree of customization and optimization.
