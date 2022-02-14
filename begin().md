@@ -1,11 +1,11 @@
 ### Description  
-Initilizes the Modbus interface. `begin()` needs to be called before `poll()`.  
+Initilizes the Modbus slave. `begin()` needs to be called before `poll()`.  
 ### Syntax  
 `modbus.begin(id, baud)`  
 `modbus.begin(id, baud, config)`  
 ### Parameters  
-`modbus`: the interface object. Allowed data types `ModbusRTUSlave`.  
-`id`: the slave id address. Allowed data types: `byte`.  
+`modbus`: the Modbus slave object. Allowed data types `ModbusRTUSlave`.  
+`id`: the Modbus slave id address. Allowed data types: `byte`.  
 `baud`: the baud rate of the port used. Allowed data types: `long`.  
 `config`: the config of the port used. Valid values are:  
 `SERIAL_8N1` (the default)  
