@@ -1,4 +1,3 @@
-# ModbusRTUSlave()  
 ### Description  
 Creates an object of type ModbusRTUSlave.  
 ### Syntax  
