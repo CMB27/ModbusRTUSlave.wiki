@@ -14,25 +14,28 @@ Nothing
     #include <ModbusRTUSlave.h>
     
     byte buf[256];
+    boolean coils[8];
     
     SoftwareSerial mySerial(10, 11);
     ModbusRTUSlave modbus(mySerial, buf, 256);
     
     char coilRead(word address) {
-      if (address == 0) return digitalRead(13);
-      else return false;
+      if (address < 8) return coils[address];
+      else return -1;
     }
     
     boolean coilWrite(word address, boolean value) {
-      if (address == 0) digitalWrite(13, value);
-      return true;
+      if (address < 8) {
+        coils[address] = value;
+        return true;
+      }
+      else return false;
     }
     
     void setup() {
-      pinMode(13, OUTPUT);
       mySerial.begin(38400);
       modbus.begin(1, 38400);
-      modbus.configureCoils(1, coilRead, coilWrite);
+      modbus.configureCoils(8, coilRead, coilWrite);
     }
     
     void loop() {
