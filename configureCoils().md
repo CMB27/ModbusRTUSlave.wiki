@@ -5,8 +5,8 @@ Configure the Modbus slave's coils. Two user defined functions will need to be w
 ### Parameters  
 `modbus`: a Modbus slave object. Allowed data types `ModbusRTUSlave`.  
 `numCoils`: the number of coils to configure. Allowed data types: `word` or `unsigned int`.  
-`coilRead`: a user defined function passed to the Modbus slave for reading coils. Allowed data types: `ModbusRTUSlave::BoolRead`.  
-`coilWrite`: a user defined function passed to the Modbus slave for writing to coils. Allowed data types `ModbusRTUSlave::BoolWrite`.  
+`coilRead`: the function to call for reading coils; this function must take a `word` or `unsigned int` as a parameter and return a `char`. The parameter is the address of the coil to be read. The return value is the value of the coil; if the coil cannot be accessed a `-1` should be returned.  
+`coilWrite`: the function to call for writing to coils; this function must take a `word` or `unsigned int` followed by a `boolean` as parameters and return a boolean. The first parameter is the address of the coil to be written to. The second parameter is the value to be written. The return value should be `true` if the coil was successfully written to and `false` if it was not.  
 ### Returns  
 Nothing  
 ### Example  
@@ -14,6 +14,14 @@ Nothing
     
     byte buf[256];
     ModbusRTUSlave modbus(Serial, buf, 256);
+    
+    char coilRead(word address) {
+      // read coil value
+    }
+    
+    boolean coilWrite(word address, boolean value) {
+      // write coil value
+    }
     
     void setup() {
       Serial.begin(9600);
@@ -25,10 +33,3 @@ Nothing
       modbus.poll();
     }
     
-    char coilRead(word address) {
-      // read coil value
-    }
-    
-    boolean coilWrite(word address, boolean value) {
-      // write coil value
-    }
