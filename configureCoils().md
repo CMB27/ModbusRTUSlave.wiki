@@ -5,8 +5,8 @@ Configure the Modbus slave's coils. Two user defined functions will need to be w
 ### Parameters  
 `modbus`: a Modbus slave object. Allowed data types `ModbusRTUSlave`.  
 `numCoils`: the number of coils to configure. Allowed data types: `word` or `unsigned int`.  
-`coilRead`: the function to call for reading coils; this function must take a `word` or `unsigned int` as a parameter and return a `char`. The parameter is the address of the coil to be read. The return value is the value of the coil; if the coil cannot be accessed a `-1` should be returned.  
-`coilWrite`: the function to call for writing to coils; this function must take a `word` or `unsigned int` followed by a `boolean` as parameters and return a boolean. The first parameter is the address of the coil to be written to. The second parameter is the value to be written. The return value should be `true` if the coil was successfully written to and `false` if it was not.  
+`coilRead`: the function to call for reading coils; this function must take a `word` or `unsigned int` as a parameter and return a `char` e.g. `char coilRead(word address)`. The parameter is the address of the coil to be read. The return value is the value of the coil; if the coil cannot be accessed a `-1` should be returned.  
+`coilWrite`: the function to call for writing to coils; this function must take a `word` or `unsigned int` followed by a `boolean` as parameters and return a boolean e.g. `boolean coilWrite(word address, boolean value)`. The first parameter is the address of the coil to be written to. The second parameter is the value to be written. The return value should be `true` if the coil was successfully written to and `false` if it was not.  
 ### Returns  
 Nothing  
 ### Example  
@@ -14,6 +14,9 @@ Nothing
     #include <ModbusRTUSlave.h>
     
     byte buf[256];
+    
+    SoftwareSerial mySerial(10, 11);
+    ModbusRTUSlave modbus(mySerial, buf, 256);
     
     char coilRead(word address) {
       if (address == 0) return digitalRead(13);
@@ -25,9 +28,6 @@ Nothing
       return true;
     }
     
-    SoftwareSerial mySerial(10, 11);
-    ModbusRTUSlave modbus(mySerial, buf, 256);
-
     void setup() {
       pinMode(13, OUTPUT);
       mySerial.begin(38400);
