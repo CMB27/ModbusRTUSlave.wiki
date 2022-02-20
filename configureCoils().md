@@ -10,26 +10,31 @@ Configure the Modbus slave's coils. Two user defined functions will need to be w
 ### Returns  
 Nothing  
 ### Example  
+    #include <SoftwareSerial.h>
     #include <ModbusRTUSlave.h>
     
     byte buf[256];
-    ModbusRTUSlave modbus(Serial, buf, 256);
     
     char coilRead(word address) {
-      // read coil value
+      if (address == 0) return digitalRead(13);
+      else return false;
     }
     
     boolean coilWrite(word address, boolean value) {
-      // write coil value
+      if (address == 0) digitalWrite(13, value);
+      return true;
     }
     
+    SoftwareSerial mySerial(10, 11);
+    ModbusRTUSlave modbus(mySerial, buf, 256);
+
     void setup() {
-      Serial.begin(9600);
-      modbus.begin(1, 9600);
-      modbus.configureCoils(8, coilRead, coilWrite);
+      pinMode(13, OUTPUT);
+      mySerial.begin(38400);
+      modbus.begin(1, 38400);
+      modbus.configureCoils(1, coilRead, coilWrite);
     }
     
     void loop() {
       modbus.poll();
     }
-    
