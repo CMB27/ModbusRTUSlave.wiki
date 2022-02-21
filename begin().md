@@ -4,7 +4,7 @@ Initilizes the Modbus slave. `begin()` needs to be called before `poll()`.
 `modbus.begin(id, baud)`  
 `modbus.begin(id, baud, config)`  
 ### Parameters  
-* `modbus`: the Modbus slave object. Allowed data types `ModbusRTUSlave`.  
+* `modbus`: a Modbus slave object. Allowed data types `ModbusRTUSlave`.  
 * `id`: the Modbus slave id address. Allowed data types: `byte`.  
 * `baud`: the baud rate of the port used. Allowed data types: `long`.  
 * `config`: the config of the port used. Valid values are:  
