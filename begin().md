@@ -34,8 +34,8 @@ Nothing
     }
     
     void setup() {
-      Serial.begin(9600, SERIAL_8E1);
-      modbus.begin(1, 9600, SERIAL_8E1);
+      Serial.begin(38400, SERIAL_8E1);
+      modbus.begin(1, 38400, SERIAL_8E1);
       modbus.configureCoils(8, coilRead, coilWrite);
     }
         
