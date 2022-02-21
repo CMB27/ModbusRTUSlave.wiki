@@ -3,9 +3,9 @@ Configure the Modbus slave's discrete inputs. A user defined function will need 
 ### Syntax  
 `modbus.configureDiscreteInputs(numDiscreteInputs, discreteInputRead)`  
 ### Parameters  
-`modbus`: a Modbus slave object. Allowed data types `ModbusRTUSlave`.  
-`numDiscreteInputs`: the number of discrete inputs to configure. Allowed data types: `word` or `unsigned int`.  
-`discreteInputRead`: the function to call for reading discrete inputs; this function must take a `word` or `unsigned int` as a parameter and return a `char` e.g. `char discreteInputRead(word address)`. The parameter is the address of the discrete input to be read. The return value is the value of the discrete input; if the input cannot be accessed a `-1` should be returned.  
+* `modbus`: a Modbus slave object. Allowed data types `ModbusRTUSlave`.  
+* `numDiscreteInputs`: the number of discrete inputs to configure. Allowed data types: `word` or `unsigned int`.  
+* `discreteInputRead`: the function to call for reading discrete inputs; this function must take a `word` or `unsigned int` as a parameter and return a `char` e.g. `char discreteInputRead(word address)`. The parameter is the address of the discrete input to be read. The return value is the value of the discrete input; if the input cannot be accessed a `-1` should be returned.  
 ### Returns  
 Nothing  
 ### Example  
