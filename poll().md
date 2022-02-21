@@ -3,7 +3,7 @@ Checks for requests from the master device, and processes them if there are any.
 ### Syntax  
 `modbus.poll()`  
 ### Parameters  
-`modbus`: the interface object. Allowed data types `ModbusRTUSlave`.   
+* `modbus`: the interface object. Allowed data types `ModbusRTUSlave`.   
 ### Returns  
 Nothing  
 ### Example  
