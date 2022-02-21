@@ -17,4 +17,4 @@ Modbus primarily deals with four datatypes: coils, discrete inputs, holding regi
 * Holding registers are 16 bit values that can be read and written to by the master device.
 * Input registers are 16 bit values that can be read by the master device, but like discrete inputs, they cannot be written to by the master device.
 ## Library Details  
-This library will work with any Stream object such as HardwareSerial or SoftwareSerial. A driver enable pin can be set up, enabling an RS-485 transceiver to be used. 
+This library will work with any Stream object such as HardwareSerial or SoftwareSerial. A driver enable pin can be set up, enabling an RS-485 transceiver to be used. This library also requires data access functions to be passed to it for accessing coils, discrete inputs, holding registers, and input registers.
