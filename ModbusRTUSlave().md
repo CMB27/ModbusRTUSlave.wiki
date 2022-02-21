@@ -18,7 +18,7 @@ An instance of this class. Data type `ModbusRTUSlave`.
     boolean coils[8];
     
     SoftwareSerial mySerial(10, 11);
-    ModbusRTUSlave modbus(mySerial, buf, 256);
+    ModbusRTUSlave modbus(mySerial, buf, 256, 12);
     
     char coilRead(word address) {
       return coils[address];
